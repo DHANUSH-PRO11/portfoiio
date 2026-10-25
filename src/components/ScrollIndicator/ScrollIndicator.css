@@ -1,0 +1,93 @@
+/* Guillaume Zhu Left-Side Vertical Scroll Indicator */
+.scroll-indicator {
+  --indicator-short: 14px;
+  --indicator-neighbor: 26px;
+  --indicator-active: 48px;
+
+  position: fixed;
+  bottom: clamp(24px, 4.5vh, 44px);
+  left: clamp(20px, 2.5vw, 36px);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: auto;
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  color: var(--color-cream);
+}
+
+.scroll-indicator.theme-dark {
+  color: var(--color-cream);
+}
+
+.scroll-indicator.theme-cream {
+  color: var(--color-dark);
+}
+
+.scroll-indicator__item {
+  width: 54px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scroll-indicator__bar {
+  display: block;
+  width: var(--indicator-short);
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0.3;
+  transform-origin: 0;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  position: relative;
+  border-radius: 1px;
+}
+
+.scroll-indicator__item.is-neighbor .scroll-indicator__bar {
+  width: var(--indicator-neighbor);
+  opacity: 0.6;
+}
+
+.scroll-indicator__item.is-active .scroll-indicator__bar {
+  width: var(--indicator-active);
+  opacity: 1;
+  background-color: currentColor;
+}
+
+/* Tooltip label revealing on hover */
+.scroll-indicator__label {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translate(-6px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  color: currentColor;
+}
+
+.scroll-indicator__item:hover .scroll-indicator__label,
+.scroll-indicator__item:focus-visible .scroll-indicator__label {
+  opacity: 0.85;
+  transform: translate(0, -50%);
+}
+
+.scroll-indicator__item:hover .scroll-indicator__bar {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .scroll-indicator {
+    display: none;
+  }
+}

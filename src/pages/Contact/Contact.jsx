@@ -110,12 +110,12 @@ export function Contact() {
         
         {/* Page Header */}
         <ScrollReveal>
-          <div className="badge-roman">06 // DIRECT DISPATCH</div>
+          <div className="badge-roman">06 // DIRECT DISPATCH &amp; COLLABORATION</div>
           <h1 className="contact-hero-title">
             START A DIALOGUE &amp;<br />
             <span className="gradient-red-text">COLLABORATE.</span>
           </h1>
-          <p className="lead-text" style={{ maxWidth: '750px', marginTop: '1rem' }}>
+          <p className="lead-text" style={{ maxWidth: '750px', marginTop: '1rem', marginBottom: '2.5rem' }}>
             Available for software engineering internships, AI/ML research roles, competitive hackathons, and technical collaborations.
           </p>
         </ScrollReveal>

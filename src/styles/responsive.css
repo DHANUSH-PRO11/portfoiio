@@ -1,0 +1,81 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM & BREAKPOINTS
+   Mobile (< 640px) • Tablet (641px - 1024px) • Desktop (> 1025px)
+   ========================================================================== */
+
+/* Fluid Container Padding & Spacing */
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .container {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .container {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  /* Reduce oversized titles on smaller viewports */
+  .hero-main-title {
+    font-size: clamp(3rem, 13vw, 5.5rem) !important;
+    line-height: 0.95 !important;
+  }
+
+  .section-title,
+  .projects-hero-title,
+  .about-hero-title,
+  .skills-hero-title,
+  .achievements-hero-title,
+  .contact-hero-title {
+    font-size: clamp(2rem, 7vw, 3rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Single column grids on mobile */
+  .hero-narrative-grid,
+  .about-editorial-grid,
+  .contact-main-grid,
+  .project-deep-dive-grid,
+  .preview-header-split {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .telemetry-card {
+    padding: 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-cta-row,
+  .about-cta-row {
+    flex-direction: column !important;
+    width: 100%;
+  }
+
+  .hero-cta-row .btn,
+  .about-cta-row .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

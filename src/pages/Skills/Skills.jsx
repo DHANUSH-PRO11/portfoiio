@@ -3,7 +3,6 @@ import './Skills.css';
 import { skillCategories } from '../../data/skills';
 import { ScrollReveal } from '../../components/ScrollReveal/ScrollReveal';
 import { Button } from '../../components/Button/Button';
-
 export function Skills() {
   return (
     <div className="skills-page">
@@ -20,6 +19,33 @@ export function Skills() {
             A structured breakdown of core engineering proficiencies, algorithms, frameworks, and deployment workflows verified across production projects and competitive coding.
           </p>
         </ScrollReveal>
+
+        {/* Technical Telemetry Banner */}
+        <div className="skills-telemetry-banner">
+          <div className="corner-crosshair top-left"></div>
+          <div className="corner-crosshair top-right"></div>
+          <div className="corner-crosshair bottom-left"></div>
+          <div className="corner-crosshair bottom-right"></div>
+
+          <div className="skills-telemetry-grid">
+            <div className="tech-telemetry-item">
+              <span className="tech-telemetry-val gradient-red-text">4</span>
+              <span className="tech-telemetry-lbl">Core Engineering Domains</span>
+            </div>
+            <div className="tech-telemetry-item">
+              <span className="tech-telemetry-val accent-green-text">500+</span>
+              <span className="tech-telemetry-lbl">LeetCode Algorithmic Solves</span>
+            </div>
+            <div className="tech-telemetry-item">
+              <span className="tech-telemetry-val gradient-red-text">0.957</span>
+              <span className="tech-telemetry-lbl">Peak Time-Series R² Precision</span>
+            </div>
+            <div className="tech-telemetry-item">
+              <span className="tech-telemetry-val">0%</span>
+              <span className="tech-telemetry-lbl">Temporal Data Leakage</span>
+            </div>
+          </div>
+        </div>
 
         {/* Categories Grid */}
         <div className="skills-categories-grid">

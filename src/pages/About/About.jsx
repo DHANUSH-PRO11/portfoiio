@@ -2,9 +2,37 @@ import React from 'react';
 import './About.css';
 import { Button } from '../../components/Button/Button';
 import { socialLinks, contactInfo } from '../../data/socialLinks';
+import { education, achievements } from '../../data/achievements';
 import { ScrollReveal } from '../../components/ScrollReveal/ScrollReveal';
 
 export function About() {
+  const timelineMilestones = [
+    {
+      period: '2024 — PRESENT',
+      title: 'B.E. Computer Science and Engineering',
+      institution: 'Sri Shakthi Institute of Engineering and Technology',
+      details: 'Focusing on algorithmic graph solvers, time-series regression, high-performance distributed systems, and MLOps. Current CGPA: 7.9 / 10.0.'
+    },
+    {
+      period: '2024',
+      title: 'Competitive Programming Rigor (500+ LeetCode)',
+      institution: 'LeetCode (Contest Rating 1554)',
+      details: 'Daily discipline mastering dynamic programming, graph algorithms (A*, Dijkstra, Floyd-Warshall), segment trees, and system design.'
+    },
+    {
+      period: '2024',
+      title: 'Lead Technical Organizer — Render Rush',
+      institution: 'Sri Shakthi Institute of Engineering and Technology',
+      details: 'Spearheaded campus-wide developer hackathon managing technical infrastructure, judging pipelines, and participant workflows for 200+ students.'
+    },
+    {
+      period: '2024',
+      title: 'Hackathon Runner-Up Podium (2nd Place)',
+      institution: 'Erode Sengunthar Engineering College Hackathon',
+      details: 'Engineered and shipped high-performance AI prototype evaluated on architectural depth and real-world deployment speed.'
+    }
+  ];
+
   return (
     <div className="about-page">
       <div className="container about-container">
@@ -21,7 +49,7 @@ export function About() {
         {/* Editorial Split Layout */}
         <div className="about-editorial-grid">
           
-          {/* Left Column: Avatar & Visual Telemetry */}
+          {/* Left Column: Avatar, Floating 3D Objects & Visual Telemetry */}
           <div className="about-visual-col">
             <ScrollReveal animation="slide-left">
               <div className="about-avatar-card">
@@ -75,6 +103,25 @@ export function About() {
                 <span className="stat-label">Peak Model R²</span>
               </div>
             </div>
+
+            {/* Professional Profile Links */}
+            <div className="about-profiles-card">
+              <span className="mono-tag">CONNECT &amp; VERIFY CREDENTIALS</span>
+              <div className="about-profiles-list">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-profile-link-row"
+                  >
+                    <span className="profile-network-title">{link.name}</span>
+                    <span className="profile-network-handle">{link.handle} ↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Bio Narrative */}
@@ -110,19 +157,32 @@ export function About() {
               </div>
             </ScrollReveal>
 
+            {/* Professional Timeline Layout */}
             <ScrollReveal delay={0.3}>
               <div className="narrative-block">
-                <h3 className="narrative-subheading">TECHNICAL LEADERSHIP</h3>
-                <p className="narrative-p">
-                  Beyond individual problem-solving, I served as the Lead Organizer for <strong>Render Rush</strong> at Sri Shakthi Institute of Engineering and Technology, coordinating participant logistics, judging rubrics, and technical infrastructure for hundreds of student competitors.
-                </p>
+                <h3 className="narrative-subheading">PROFESSIONAL &amp; ACADEMIC TIMELINE</h3>
+                <div className="about-timeline">
+                  {timelineMilestones.map((item, idx) => (
+                    <div key={idx} className="timeline-item">
+                      <div className="timeline-dot"></div>
+                      <span className="timeline-period">{item.period}</span>
+                      <h4 className="timeline-title">{item.title}</h4>
+                      <span className="timeline-inst">{item.institution}</span>
+                      <p className="timeline-desc">{item.details}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
 
+            <ScrollReveal delay={0.4}>
+              <div className="narrative-block">
                 <div className="about-cta-row">
                   <Button
                     to="/projects"
                     variant="primary"
                     size="md"
-                    icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
+                    icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
                   >
                     EXPLORE PROJECTS
                   </Button>
@@ -145,3 +205,4 @@ export function About() {
     </div>
   );
 }
+

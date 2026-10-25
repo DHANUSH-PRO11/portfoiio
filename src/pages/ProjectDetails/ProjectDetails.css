@@ -107,6 +107,63 @@
   font-weight: 800;
 }
 
+/* Challenge & Problem / Solution Grid */
+.project-challenge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.challenge-card {
+  background-color: #121212;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.challenge-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 39, 61, 0.4);
+}
+
+.problem-card {
+  border-left: 3px solid var(--red-primary);
+}
+
+.solution-card {
+  border-left: 3px solid var(--green-acid);
+}
+
+.challenge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.challenge-heading {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.challenge-text {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .project-challenge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Deep Dive Grid */
 .project-deep-dive-grid {
   display: grid;

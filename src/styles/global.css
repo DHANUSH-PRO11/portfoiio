@@ -5,6 +5,7 @@
 @import './variables.css';
 @import './typography.css';
 @import './utilities.css';
+@import './responsive.css';
 
 *, *::before, *::after {
   box-sizing: border-box;

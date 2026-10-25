@@ -13,11 +13,68 @@
   margin-top: 1rem;
 }
 
+/* Technical Telemetry Banner */
+.skills-telemetry-banner {
+  position: relative;
+  background: rgba(14, 14, 14, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 3.5rem;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(240, 39, 61, 0.05);
+}
+
+.skills-telemetry-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-primary), var(--green-acid), transparent);
+}
+
+.skills-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  z-index: 2;
+  position: relative;
+}
+
+.tech-telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tech-telemetry-val {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tech-telemetry-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .skills-3d-telemetry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .skills-categories-grid {
   display: flex;
   flex-direction: column;
   gap: 4rem;
-  margin-top: 4rem;
+  margin-top: 2rem;
 }
 
 .skills-category-block {

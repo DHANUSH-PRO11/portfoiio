@@ -1,0 +1,348 @@
+/* Exact Guillaume Zhu Arched Mesh Footer Section (Video 00:53 - 01:08) */
+.next-footer-section-exact {
+  position: relative;
+  width: 100%;
+  background-color: #121111;
+  color: #fff;
+  padding: clamp(80px, 12vh, 140px) clamp(16px, 2.5vw, 36px) clamp(24px, 3.5vw, 40px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* 01: Intro */
+.next-intro-exact {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 5;
+  margin-bottom: clamp(40px, 6vh, 70px);
+}
+
+.next-headline-exact {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 100px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  line-height: 1;
+}
+
+.next-detour-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.1vw, 17px);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 3px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.next-detour-link:hover {
+  color: #fff;
+  border-color: #ff6b4a;
+}
+
+.detour-arrow {
+  transition: transform 0.25s ease;
+}
+
+.next-detour-link:hover .detour-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* 02: Kinetic Giant Angled Typography Flow (Video 00:54 - 00:58) */
+.next-kinetic-flow {
+  width: 100%;
+  overflow: hidden;
+  margin: clamp(30px, 4vh, 60px) 0 clamp(60px, 8vh, 100px);
+  display: flex;
+  justify-content: center;
+  transform: rotate(-3.5deg);
+  user-select: none;
+}
+
+.kinetic-track {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  gap: clamp(32px, 4vw, 64px);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7.5vw, 120px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  animation: streamRightToLeft 24s linear infinite;
+  will-change: transform;
+}
+
+.kinetic-phrase {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.8vw, 24px);
+  flex-shrink: 0;
+}
+
+@keyframes streamRightToLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.word-white {
+  color: #fff;
+}
+
+.word-grad-1 {
+  background: linear-gradient(135deg, #fef08a, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.word-grad-2 {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.word-grad-3 {
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.word-grad-4 {
+  background: linear-gradient(135deg, #a855f7, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.word-grad-5 {
+  background: linear-gradient(135deg, #38bdf8, #4ade80);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 03: Arched Mesh Gradient Card (Video 00:59 - 01:08) */
+.footer-arched-wrapper {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.footer-mesh-card {
+  position: relative;
+  width: 100%;
+  border-radius: clamp(24px, 3.5vw, 44px);
+  border-top-left-radius: clamp(36px, 6vw, 80px);
+  border-top-right-radius: clamp(36px, 6vw, 80px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  background-color: #ff2a2a;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+}
+
+/* Background Radiant Mesh */
+.footer-card-mesh-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 20%, #8b5cf6 0%, #ec4899 40%, #ff3b30 70%, #f97316 100%);
+  z-index: 1;
+}
+
+.footer-mesh-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.85;
+  animation: floatFooterMesh 14s infinite alternate ease-in-out;
+}
+
+.footer-glow-1 {
+  width: 60vw;
+  height: 60vw;
+  max-width: 650px;
+  max-height: 650px;
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle, #f97316 0%, #ef4444 60%, transparent 80%);
+}
+
+.footer-glow-2 {
+  width: 65vw;
+  height: 65vw;
+  max-width: 700px;
+  max-height: 700px;
+  bottom: -20%;
+  right: -10%;
+  background: radial-gradient(circle, #8b5cf6 0%, #6366f1 60%, transparent 80%);
+  animation-duration: 18s;
+  animation-delay: -3s;
+}
+
+.footer-glow-3 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 450px;
+  max-height: 450px;
+  top: 30%;
+  left: 45%;
+  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+  animation-duration: 12s;
+  animation-delay: -6s;
+}
+
+.footer-mesh-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes floatFooterMesh {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.08);
+  }
+  100% {
+    transform: translate(-25px, 25px) scale(0.95);
+  }
+}
+
+/* Inner Card Layout */
+.footer-card-inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: clamp(32px, 5vw, 64px) clamp(28px, 4.5vw, 64px);
+  gap: clamp(32px, 5vw, 60px);
+  box-sizing: border-box;
+}
+
+/* Left Proposition Block */
+.footer-prop-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 580px;
+}
+
+.footer-prop-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.footer-role-period {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer-legal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(12px, 2vh, 24px);
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.85vw, 13px);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.legal-dot {
+  opacity: 0.5;
+}
+
+/* Right Nav Columns */
+.footer-nav-columns {
+  display: flex;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-link {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1vw, 16px);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-nav-link:hover {
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.footer-email-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.copied-tag {
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 700;
+}
+
+/* Responsiveness */
+@media (max-width: 860px) {
+  .footer-card-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+}

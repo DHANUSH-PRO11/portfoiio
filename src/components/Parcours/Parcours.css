@@ -1,0 +1,340 @@
+/* Exact Guillaume Zhu Journey / Parcours Section (Video 00:13 - 00:29) */
+.parcours-guillaume-exact {
+  position: relative;
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(60px, 8vh, 100px) clamp(20px, 4vw, 56px);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
+}
+
+.parcours-guillaume-exact.theme-dark {
+  background-color: #191717;
+  color: var(--color-cream);
+}
+
+.parcours-guillaume-exact.theme-cream {
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+}
+
+.parcours-guillaume-exact.theme-gradient {
+  background-color: #191717;
+  color: #fff;
+}
+
+/* Top Label */
+.parcours-top-label {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  z-index: 5;
+}
+
+.journey-title-small {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  opacity: 0.9;
+}
+
+/* Central Viewport */
+.journey-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  margin: auto 0;
+}
+
+.animate-fade {
+  animation: fadeInStep 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInStep {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stages 0 & 1: Centered Big Text (Video 00:16 - 00:23) */
+.journey-text-stage {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 900px;
+}
+
+.journey-keyword {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  line-height: 0.95;
+}
+
+.journey-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 84px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-cream);
+  line-height: 1.05;
+}
+
+.journey-sub {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: rgba(245, 231, 223, 0.65);
+}
+
+/* Stage 2: 'Today I bridge' with Left & Right Gradient Pill Curtains (Video 00:25) */
+.journey-bridge-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.bridge-pill {
+  height: clamp(80px, 14vw, 160px);
+  flex: 1;
+  max-width: 320px;
+  border-radius: 999px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.bridge-pill--left {
+  background: linear-gradient(90deg, #ff4d6d, #ff7e47);
+  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bridge-pill--right {
+  background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+  animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-60vw);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translateX(60vw);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.bridge-center-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  flex-shrink: 0;
+  padding: 0 20px;
+}
+
+.journey-keyword-cream {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  color: #1a1818;
+}
+
+.journey-headline-cream {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.5vw, 92px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1a1818;
+}
+
+/* Stage 3: 'the two.' Full-Bleed Gradient Expansion (Video 00:26 - 00:29) */
+.journey-merged-stage {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.full-bleed-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, #ff5238, transparent 60%),
+              radial-gradient(circle at 70% 50%, #8b5cf6, transparent 60%),
+              linear-gradient(135deg, #ff453a, #9333ea);
+  filter: saturate(1.2);
+  animation: expandGradient 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes expandGradient {
+  0% {
+    transform: scale(0.6);
+    border-radius: 999px;
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    border-radius: 28px;
+    opacity: 1;
+  }
+}
+
+.merged-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.journey-headline-white {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 8.5vw, 120px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.journey-sub-white {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.3vw, 22px);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+/* Timeline Controls */
+.journey-timeline-controls {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.parcours-guillaume-exact.theme-cream .journey-timeline-controls {
+  border-color: rgba(27, 25, 25, 0.12);
+}
+
+.step-dots-row {
+  display: flex;
+  gap: 16px;
+}
+
+.timeline-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.4;
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-dot-btn.is-active {
+  opacity: 1;
+}
+
+.dot-line {
+  width: 24px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+.timeline-dot-btn.is-active .dot-line {
+  width: 44px;
+  background-color: var(--red-primary);
+}
+
+.step-arrows-wrap {
+  display: flex;
+  gap: 12px;
+}
+
+.timeline-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.timeline-arrow-btn:hover {
+  transform: scale(1.08);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .journey-bridge-stage {
+    flex-direction: column;
+  }
+  .bridge-pill {
+    width: 80%;
+    max-width: none;
+    height: 60px;
+  }
+}

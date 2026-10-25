@@ -4,6 +4,12 @@
   overflow-x: hidden;
 }
 
+.guillaume-experience {
+  background-color: var(--color-dark);
+  color: var(--color-cream);
+  min-height: 100vh;
+}
+
 /* Skills Preview Section */
 .home-skills-preview {
   padding: 4rem 0 3.5rem;

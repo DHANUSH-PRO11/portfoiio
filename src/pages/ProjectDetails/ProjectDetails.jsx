@@ -61,16 +61,42 @@ export function ProjectDetails() {
           ))}
 
           <div className="banner-actions">
+            {project.demoUrl && (
+              <Button
+                href={project.demoUrl}
+                variant="primary"
+                size="md"
+                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>}
+              >
+                LIVE DEMO
+              </Button>
+            )}
+
             {project.githubUrl && (
               <Button
                 href={project.githubUrl}
-                variant="primary"
+                variant="outline"
                 size="md"
-                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
+                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
               >
-                VIEW GITHUB REPO
+                GITHUB REPO
               </Button>
             )}
+          </div>
+        </div>
+
+        {/* Problem & Solution Double Panel */}
+        <div className="project-challenge-grid">
+          <div className="challenge-card problem-card">
+            <span className="challenge-tag text-red-glow">01 // THE PROBLEM STATEMENT</span>
+            <h3 className="challenge-heading">CHALLENGE &amp; OPERATIONAL BOTTLENECKS</h3>
+            <p className="challenge-text">{project.problem}</p>
+          </div>
+
+          <div className="challenge-card solution-card">
+            <span className="challenge-tag accent-green-text">02 // ARCHITECTURAL SOLUTION</span>
+            <h3 className="challenge-heading">ENGINEERED SYSTEM &amp; ALGORITHMS</h3>
+            <p className="challenge-text">{project.solution}</p>
           </div>
         </div>
 
@@ -89,6 +115,19 @@ export function ProjectDetails() {
                 </li>
               ))}
             </ul>
+
+            {project.keyFeatures && (
+              <>
+                <h3 className="deep-dive-subtitle" style={{ marginTop: '2.5rem' }}>CORE CAPABILITIES &amp; FEATURES</h3>
+                <ul className="deep-dive-bullets">
+                  {project.keyFeatures.map((feat, idx) => (
+                    <li key={idx}>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           <div className="deep-dive-sidebar">
@@ -113,6 +152,7 @@ export function ProjectDetails() {
           </div>
 
         </div>
+
 
         {/* Next Project Footer Link */}
         {nextProject && (

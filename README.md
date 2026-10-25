@@ -121,3 +121,10 @@ Edit [`src/styles/variables.css`](src/styles/variables.css):
 
 ### 6. Adjust Circular Mask Reveal Animation Speed & Easing
 Edit [`src/animations/circularReveal.js`](src/animations/circularReveal.js). You can adjust scroll scrub sensitivity, ease curves, initial portal radius, and duration multipliers.
+
+### 7. Customize 3D Objects & Atmospheric Particles
+All 3D interactive components reside in [`src/components/3d/`](src/components/3d/):
+- **Hero Centerpiece (`HeroObject.jsx`)**: Metallic faceted icosahedron core, counter-rotating gyro rings (Electric Red `#F0273D` & Acid Green `#B7FF38`), outer wireframe cage, orbiting satellites, and mouse-responsive parallax.
+- **Floating Objects (`FloatingObjects.jsx`)**: Floating geometric polyhedra with variant support (`variant="default" | "skills" | "contact"`).
+- **Particle Field (`ParticleField.jsx`)**: Real 3D buffer geometry with drifting red and warm white particles, optimized for mobile and desktop.
+- **Scene Wrapper (`Scene3D.jsx`)**: Automatic WebGL support detection with cybernetic SVG fallback, responsive DPR, and cinematic three-point rim lighting.

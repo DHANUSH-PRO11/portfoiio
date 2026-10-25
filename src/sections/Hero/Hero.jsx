@@ -23,18 +23,21 @@ export function Hero() {
           <span className="hero-eyebrow">HELLO, WORLD. I AM</span>
           <h1 className="hero-main-title">
             <span className="title-first">DHANUSH</span>
+            <span className="title-second">G.</span>
           </h1>
           <div className="hero-red-line-wrap">
             <div className="animated-red-line"></div>
-            <span className="hero-role-badge">MACHINE LEARNING ENGINEER</span>
+            <span className="hero-role-badge">MACHINE LEARNING &amp; SOFTWARE DEVELOPER</span>
           </div>
         </div>
 
         {/* Hero Narrative Split Grid */}
         <div className="hero-narrative-grid">
+          
+          {/* Left Bio Column */}
           <div className="hero-bio-col">
             <p className="hero-bio-lead">
-              Computer Science Engineering scholar architecting high-throughput full-stack platforms, dynamic graph route optimizers, and predictive machine learning models.
+              Computer Science Engineering student and aspiring software developer architecting high-throughput full-stack platforms, dynamic graph route optimizers, and predictive machine learning models.
             </p>
             <p className="hero-bio-sub">
               Passionate about turning mathematical algorithms into real-world software—from sub-second A* road chokepoint recalculation to multi-horizon MLOps passenger density prediction.
@@ -46,16 +49,25 @@ export function Hero() {
                 to="/projects"
                 variant="primary"
                 size="lg"
-                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
+                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
               >
                 EXPLORE PROJECTS
               </Button>
 
               <Button
-                href={githubLink}
+                to="/about"
                 variant="outline"
                 size="lg"
-                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
+                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>}
+              >
+                VIEW RESUME
+              </Button>
+
+              <Button
+                href={githubLink}
+                variant="secondary"
+                size="lg"
+                icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
               >
                 GITHUB REPOS
               </Button>
@@ -79,7 +91,6 @@ export function Hero() {
                   <span className="telemetry-tag">RATING 1554 ↗</span>
                 </a>
 
-
                 <div className="telemetry-row">
                   <div className="telemetry-stat">
                     <span className="stat-number">2nd</span>
@@ -98,6 +109,7 @@ export function Hero() {
               </div>
             </div>
           </div>
+
         </div>
 
         {/* Scroll Prompt Indicator */}
@@ -112,3 +124,4 @@ export function Hero() {
     </section>
   );
 }
+

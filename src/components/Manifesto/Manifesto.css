@@ -1,0 +1,59 @@
+/* Exact Guillaume Zhu Manifesto (Video 00:06 - 00:12) */
+.manifesto-guillaume-exact {
+  position: relative;
+  width: 100%;
+  min-height: 95vh;
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(60px, 12vh, 120px) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.manifesto-viewport-strip {
+  width: 100%;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+}
+
+.manifesto-kinetic-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 150px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #1a1818;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.manifesto-word-wrap {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.word-space {
+  display: inline-block;
+  width: 0.35em;
+}
+
+/* Staggered wavy baseline matching the video frames */
+.staggered-char {
+  display: inline-block;
+  transform: translateY(var(--char-offset, 0px));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  cursor: default;
+}
+
+.staggered-char:hover {
+  transform: translateY(calc(var(--char-offset, 0px) - 18px)) scale(1.15);
+  color: var(--red-primary);
+}

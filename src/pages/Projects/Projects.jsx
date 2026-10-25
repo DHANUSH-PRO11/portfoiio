@@ -3,6 +3,7 @@ import './Projects.css';
 import { projects } from '../../data/projects';
 import { ProjectCard } from '../../components/ProjectCard/ProjectCard';
 import { ScrollReveal } from '../../components/ScrollReveal/ScrollReveal';
+import { FeaturedProjects } from '../../sections/FeaturedProjects/FeaturedProjects';
 
 export function Projects() {
   const [activeFilter, setActiveFilter] = useState('ALL');
@@ -19,17 +20,20 @@ export function Projects() {
 
   return (
     <div className="projects-page">
-      <div className="container">
+      {/* Cinematic Circular Mask Reveal Showcase */}
+      <FeaturedProjects />
+
+      <div className="container" style={{ marginTop: '5rem' }}>
         
         {/* Page Header */}
         <ScrollReveal>
-          <div className="badge-roman">03 // PORTFOLIO ARCHIVES</div>
-          <h1 className="projects-hero-title">
-            ENGINEERED SYSTEMS &amp;<br />
-            <span className="gradient-red-text">PRODUCTION ARCHITECTURES.</span>
-          </h1>
+          <div className="badge-roman">03 // COMPLETE ARCHIVES &amp; FILTER MATRIX</div>
+          <h2 className="projects-hero-title">
+            ALL PRODUCTION SYSTEMS &amp;<br />
+            <span className="gradient-red-text">CASE STUDIES.</span>
+          </h2>
           <p className="lead-text" style={{ maxWidth: '720px', marginTop: '1rem' }}>
-            Comprehensive showcase of production software, continuous predictive regressors, and algorithmic graph solvers engineered by Dhanush G.
+            Filter Dhanush G's engineering projects by domain—machine learning regression, sub-second graph solvers, or full-stack web platforms.
           </p>
         </ScrollReveal>
 
