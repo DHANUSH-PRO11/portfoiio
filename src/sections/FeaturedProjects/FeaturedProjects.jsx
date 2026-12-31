@@ -130,7 +130,7 @@ export function FeaturedProjects() {
                           to={`/projects/${project.slug}`}
                           variant="primary"
                           size="md"
-                          icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
+                          icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
                         >
                           FULL CASE STUDY
                         </Button>
@@ -140,7 +140,7 @@ export function FeaturedProjects() {
                             href={project.githubUrl}
                             variant="outline"
                             size="md"
-                            icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
+                            icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
                           >
                             GITHUB
                           </Button>

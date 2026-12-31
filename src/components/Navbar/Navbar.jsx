@@ -17,10 +17,19 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
+  // Close mobile drawer on route change or Escape key
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
 
   const navItems = [
     { name: 'HOME', path: '/' },
@@ -105,7 +114,7 @@ export function Navbar() {
         </ul>
 
         <div className="mobile-drawer-footer">
-          <Button to="/contact" variant="primary" size="md" style={{ width: '100%' }}>
+          <Button to="/contact" variant="primary" size="md" style={{ width: '100%' }} onClick={() => setMobileOpen(false)}>
             GET IN TOUCH
           </Button>
         </div>

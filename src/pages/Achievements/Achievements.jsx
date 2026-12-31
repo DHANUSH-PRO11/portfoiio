@@ -41,7 +41,7 @@ export function Achievements() {
                   href="https://leetcode.com/u/dev_coder_11/"
                   variant="primary"
                   size="md"
-                  icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
+                  icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
                 >
                   VISIT LEETCODE PROFILE
                 </Button>

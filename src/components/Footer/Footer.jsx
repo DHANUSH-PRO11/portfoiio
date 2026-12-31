@@ -40,13 +40,20 @@ export function Footer() {
           <div className="footer-connect-col">
             <h4 className="footer-col-title">CONNECT</h4>
             <ul className="footer-links-list">
-              {socialLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">
-                    {link.name} ↗
-                  </a>
-                </li>
-              ))}
+              {socialLinks.map((link) => {
+                const isExternal = link.url.startsWith('http');
+                return (
+                  <li key={link.name}>
+                    <a
+                      href={link.url}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                    >
+                      {link.name} ↗
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

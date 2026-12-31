@@ -100,6 +100,11 @@
   display: flex;
   align-items: center;
   will-change: clip-path, opacity;
+  pointer-events: none;
+}
+
+.showcase-slide.is-active {
+  pointer-events: auto;
 }
 
 /* Visual Background Layer */

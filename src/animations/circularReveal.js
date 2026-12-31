@@ -28,6 +28,8 @@ export function initCircularReveal({
     slides.forEach((slide, i) => {
       slide.style.clipPath = 'none';
       slide.style.opacity = i === 0 ? '1' : '0';
+      slide.style.pointerEvents = i === 0 ? 'auto' : 'none';
+      slide.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
       slide.style.position = 'absolute';
       slide.style.inset = '0';
     });
@@ -45,7 +47,10 @@ export function initCircularReveal({
           Math.floor(self.progress / step)
         );
         slides.forEach((slide, idx) => {
-          slide.style.opacity = idx === activeIdx ? '1' : '0';
+          const isActive = idx === activeIdx;
+          slide.style.opacity = isActive ? '1' : '0';
+          slide.style.pointerEvents = isActive ? 'auto' : 'none';
+          slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
         });
         if (onSlideChange) onSlideChange(activeIdx, self.progress);
       }

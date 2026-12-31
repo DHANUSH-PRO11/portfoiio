@@ -59,7 +59,7 @@ export function ProjectCard({ project, index = 0 }) {
             to={`/projects/${project.slug}`}
             variant="outline"
             size="sm"
-            icon={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
+            icon={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>}
           >
             VIEW CASE STUDY
           </Button>
@@ -69,7 +69,7 @@ export function ProjectCard({ project, index = 0 }) {
               href={project.githubUrl}
               variant="secondary"
               size="sm"
-              icon={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
+              icon={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>}
             >
               GITHUB
             </Button>
