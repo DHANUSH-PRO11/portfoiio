@@ -1,7 +1,7 @@
 /* Home Page Styles */
 .home-page {
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Skills Preview Section */

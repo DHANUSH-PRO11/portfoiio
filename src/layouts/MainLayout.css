@@ -5,7 +5,7 @@
   flex-direction: column;
   background-color: var(--bg-black);
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .site-main {

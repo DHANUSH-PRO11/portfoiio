@@ -12,20 +12,22 @@ export function MainLayout() {
   }, [pathname]);
 
   return (
-    <div className="site-layout">
-      {/* Ambient background light orbs */}
-      <div className="bg-ambient-lights" aria-hidden="true">
-        <div className="ambient-orb ambient-orb-red"></div>
-        <div className="ambient-orb ambient-orb-green"></div>
-      </div>
-
+    <>
       <Navbar />
 
-      <main className="site-main" id="main-content">
-        <Outlet />
-      </main>
+      <div className="site-layout">
+        {/* Ambient background light orbs */}
+        <div className="bg-ambient-lights" aria-hidden="true">
+          <div className="ambient-orb ambient-orb-red"></div>
+          <div className="ambient-orb ambient-orb-green"></div>
+        </div>
 
-      <Footer />
-    </div>
+        <main className="site-main" id="main-content">
+          <Outlet />
+        </main>
+
+        <Footer />
+      </div>
+    </>
   );
 }

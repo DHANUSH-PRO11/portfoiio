@@ -40,65 +40,54 @@ export function Contact() {
       date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
     };
 
-    try {
-      const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-      let response;
+    const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '323fd61f-ef82-4562-88c0-68adffe4a4d5').trim();
 
-      if (web3FormsKey) {
-        response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            name: submissionSnapshot.name,
-            email: submissionSnapshot.email,
-            subject: `[Portfolio Dispatch] ${submissionSnapshot.subject} from ${submissionSnapshot.name}`,
-            message: submissionSnapshot.message,
-            from_name: submissionSnapshot.name
-          })
-        });
-      } else {
-        response = await fetch(`https://formsubmit.co/ajax/${contactInfo.email}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            name: submissionSnapshot.name,
-            email: submissionSnapshot.email,
-            _replyto: submissionSnapshot.email,
-            subject: `[Portfolio Dispatch] ${submissionSnapshot.subject} from ${submissionSnapshot.name}`,
-            message: submissionSnapshot.message,
-            _captcha: 'false',
-            _template: 'table'
-          })
-        });
-      }
+    if (!web3FormsKey) {
+      setErrorMessage(
+        `Email delivery is not configured yet (missing VITE_WEB3FORMS_ACCESS_KEY). You can send your message directly to ${contactInfo.email} using the link below.`
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          name: submissionSnapshot.name,
+          email: submissionSnapshot.email,
+          replyto: submissionSnapshot.email,
+          subject: `[Portfolio Dispatch] ${submissionSnapshot.subject} from ${submissionSnapshot.name}`,
+          message: submissionSnapshot.message,
+          from_name: submissionSnapshot.name,
+          botcheck: ''
+        })
+      });
 
       const data = await response.json().catch(() => ({}));
-      const isActivation = data && typeof data.message === 'string' && data.message.toLowerCase().includes('activate');
+      const succeeded = response.ok && (data.success === true || data.success === 'true');
 
-      if (!response.ok && !isActivation) {
-        throw new Error(data.message || `Service returned HTTP ${response.status}`);
+      if (!succeeded) {
+        throw new Error(data.message || `Email service returned HTTP ${response.status}`);
       }
 
       setSubmittedData({
         ...submissionSnapshot,
-        activationNeeded: isActivation,
-        delivered: response.ok && !isActivation
+        delivered: true
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
-      console.warn('Network issue during FormSubmit AJAX, preserving submitted details:', err);
-      setSubmittedData({
-        ...submissionSnapshot,
-        networkFallback: true
-      });
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      console.error('Contact form delivery failed:', err);
+      setErrorMessage(
+        err?.message
+          ? `Delivery failed: ${err.message}. Your message has been kept below—please retry or open your email client.`
+          : `Could not reach the email delivery service. Your message has been kept below—please retry or open your email client.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -184,12 +173,8 @@ export function Contact() {
                   <div className="transmission-receipt">
                     <div className="receipt-header">
                       <span>TRANSMISSION RECEIPT</span>
-                      <span style={{ color: submittedData.activationNeeded ? '#f59e0b' : submittedData.networkFallback ? 'var(--text-muted)' : 'var(--green-acid)' }}>
-                        {submittedData.activationNeeded
-                          ? 'ACTIVATION LINK SENT TO GMAIL ⚠️'
-                          : submittedData.networkFallback
-                            ? 'CAPTURED (OFFLINE READY) ✓'
-                            : 'DELIVERED TO INBOX ✓'}
+                      <span style={{ color: 'var(--green-acid)' }}>
+                        DELIVERED TO INBOX ✓
                       </span>
                     </div>
 
@@ -219,31 +204,6 @@ export function Contact() {
                     </div>
                   </div>
 
-                  {submittedData.activationNeeded && (
-                    <div className="form-error-banner" style={{ textAlign: 'left', width: '100%', maxWidth: '480px', borderColor: 'rgba(245, 158, 11, 0.4)', background: 'rgba(245, 158, 11, 0.08)', color: '#fbbf24' }}>
-                      <strong>⚠️ One-Time Activation Required for {contactInfo.email}:</strong>
-                      <span>FormSubmit has dispatched a confirmation email to your Gmail address. Please check your inbox (and Spam/Updates folder) and click <strong>"Activate Form"</strong>. Once activated, every incoming message will land directly in your email!</span>
-                      <a
-                        href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(submittedData.subject)}&body=${encodeURIComponent(submittedData.message + '\n\nSender: ' + submittedData.name + ' <' + submittedData.email + '>')}`}
-                        className="direct-mail-btn"
-                      >
-                        OPEN PRE-FILLED MAIL CLIENT ↗
-                      </a>
-                    </div>
-                  )}
-
-                  {submittedData.networkFallback && (
-                    <div className="form-error-banner" style={{ textAlign: 'left', width: '100%', maxWidth: '480px' }}>
-                      <span>Notice: Network or ad-blocker restricted automated API delivery. Your transmission is recorded above. You can also trigger your local email client with 1 click:</span>
-                      <a
-                        href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(submittedData.subject)}&body=${encodeURIComponent(submittedData.message + '\n\nSender: ' + submittedData.name + ' <' + submittedData.email + '>')}`}
-                        className="direct-mail-btn"
-                      >
-                        OPEN PRE-FILLED MAIL CLIENT ↗
-                      </a>
-                    </div>
-                  )}
-
                   <Button
                     onClick={() => {
                       setSubmittedData(null);
@@ -264,6 +224,18 @@ export function Contact() {
                       <span>ACTIVE PIPELINE</span>
                     </span>
                   </div>
+
+                  {errorMessage && (
+                    <div className="form-error-banner" role="alert">
+                      <span>{errorMessage}</span>
+                      <a
+                        href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(formData.subject.trim() || 'Software Engineering / Collab Inquiry')}&body=${encodeURIComponent(formData.message.trim() + (formData.name || formData.email ? '\n\nSender: ' + formData.name.trim() + (formData.email ? ' <' + formData.email.trim() + '>' : '') : ''))}`}
+                        className="direct-mail-btn"
+                      >
+                        SEND DIRECTLY VIA EMAIL APP ↗
+                      </a>
+                    </div>
+                  )}
 
                   <div className="form-field-group">
                     <label className="form-field-label" htmlFor="name">
